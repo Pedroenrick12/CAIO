@@ -1,0 +1,218 @@
+/* Componentes da interface — refinamentos sutis sobre main.css */
+
+.input-bar {
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+  background: rgba(2, 4, 9, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-blue);
+  border-radius: 28px;
+  padding: 0 8px 0 18px;
+  gap: 8px;
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(600px, 88vw);
+  z-index: 90;
+}
+
+.input-bar:focus-within {
+  border-color: var(--cyan);
+  box-shadow: 0 0 32px rgba(0, 123, 255, 0.25), inset 0 0 16px rgba(0, 207, 255, 0.06);
+  background: rgba(2, 4, 9, 0.7);
+}
+
+.input-bar:focus-within #inputField {
+  opacity: 1;
+}
+
+.input-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cyan);
+  opacity: 0.65;
+  transition: all 0.2s;
+}
+
+.input-icon:hover {
+  opacity: 1;
+  background: rgba(0, 123, 255, 0.1);
+  transform: scale(1.05);
+}
+
+.input-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.file-attach {
+  color: var(--cyan);
+}
+
+#inputField {
+  flex: 1;
+  height: 100%;
+  padding: 0 10px;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--white-blue);
+  caret-color: var(--cyan);
+  background: transparent;
+  opacity: 0.9;
+  transition: opacity 0.3s;
+}
+
+#inputField::placeholder {
+  color: var(--text-dim);
+  opacity: 0.75;
+  transition: opacity 0.3s;
+}
+
+#inputField:focus::placeholder {
+  opacity: 0.35;
+}
+
+#inputField::selection {
+  background: rgba(0, 123, 255, 0.35);
+  color: var(--white-blue);
+}
+
+/* Indicador de imagem selecionada no input */
+.image-selected-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(0, 207, 255, 0.15);
+  border: 1px solid rgba(0, 207, 255, 0.35);
+  border-radius: 20px;
+  font-size: 11px;
+  color: var(--cyan);
+  margin-right: 6px;
+  animation: slideIn 0.2s ease-out;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Botão remover todas as imagens/vídeos */
+.remove-all-indicator {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255, 68, 68, 0.2);
+  border: 1px solid rgba(255, 68, 68, 0.4);
+  color: #ff4444;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  line-height: 1;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.remove-all-indicator:hover {
+  background: rgba(255, 68, 68, 0.3);
+  transform: scale(1.1);
+}
+
+/* Botão remover imagem */
+.remove-image-btn {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255, 68, 68, 0.2);
+  border: 1px solid rgba(255, 68, 68, 0.4);
+  color: #ff4444;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  line-height: 1;
+  transition: all 0.2s;
+}
+
+.remove-image-btn:hover {
+  background: rgba(255, 68, 68, 0.3);
+  transform: scale(1.1);
+}
+
+/* Título C.A.I.O. */
+.caios-title {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  pointer-events: none;
+  text-align: center;
+}
+
+.caios-name {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--white-blue);
+  margin-bottom: 4px;
+  text-shadow: 0 0 24px rgba(0, 207, 255, 0.4);
+}
+
+.caios-phrase {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-dim);
+  text-shadow: 0 0 16px rgba(0, 207, 255, 0.2);
+}
+
+/* Botão enviar no canto da tela */
+.send-corner {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(0, 207, 255, 0.15);
+  border: 1px solid var(--border-blue);
+  color: var(--cyan);
+  cursor: pointer;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.send-corner:hover {
+  background: rgba(0, 207, 255, 0.3);
+  border-color: var(--cyan);
+  transform: scale(1.05);
+}
+
+.send-corner svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Indicador de voz falando no botao enviar */
+.send-corner.tts-speaking {
+  animation: ttsPulse 1.6s infinite ease-in-out;
+  background: rgba(0, 207, 255, 0.35);
+  border-color: var(--cyan);
+}
+
+@keyframes ttsPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.15); }
+}

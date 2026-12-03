@@ -1,0 +1,22 @@
+{
+  "name": "caio - ai",
+  "productName": "C.A.I.O.",
+  "version": "1.0.0",
+  "description": "Computerized Artificial Intelligence Operator - visual core",
+  "main": "main.js",
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "test": "echo \"No tests configured\" && exit 0"
+  },
+  "author": "pedro",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^31.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "openai": "^7.65.0"
+  }
+}

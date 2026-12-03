@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C.A.I.O. — Computerized Artificial Intelligence Operator</title>
+  <link rel="stylesheet" href="src/css/main.css">
+  <link rel="stylesheet" href="src/css/components.css">
+  <link rel="stylesheet" href="src/css/animations.css">
+</head>
+<body>
+  <canvas id="bgCanvas" class="bg"></canvas>
+  <canvas id="coreCanvas" class="core"></canvas>
+
+  <div class="clock" id="clock">
+    <time id="clockTime">00:00</time>
+    <span id="clockDate">00/00/0000</span>
+  </div>
+
+  <div class="caios-title" id="caiosTitle">
+    <div class="caios-name">C.A.I.O.</div>
+    <div class="caios-phrase" id="caiosPhrase"></div>
+  </div>
+
+  <div class="input-bar" id="inputBar">
+    <button type="button" class="input-icon file-attach" aria-label="Anexar Imagem" title="Anexar Imagem">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M21 15v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5m15-5l-7-7-7 7" />
+      </svg>
+    </button>
+    <input type="file" id="imageInput" accept="image/*,video/*,.png,.jpg,.jpeg,.webm,.mp4" style="display: none;">
+    <input type="text" id="inputField" placeholder="Como posso ajudar, senhor?" autocomplete="off" spellcheck="false">
+  </div>
+
+  <button type="button" id="inputSend" class="send-corner" title="Enviar" aria-label="Enviar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M22 2l-7 13.4 5.28 2.72-2.22 2.22L3.28 8.84 22 2z" />
+    </svg>
+  </button>
+
+
+  <script>
+    window.NVIDIA_CONFIG = {
+      apiKey: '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',
+      model: 'nvidia/nemotron-3.5-super-vl-120b-a12b',
+      baseURL: 'https://integrate.api.nvidia.com/v1',
+    };
+  </script>
+  <script type="module" src="src/js/app.js"></script>
+</body>
+</html>
